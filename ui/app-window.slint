@@ -1,0 +1,141 @@
+component SidebarRow inherits Rectangle {
+    in property <string> label;
+    in property <bool> nested: false;
+
+    Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.label;
+        color: #1e1e1e;
+        font-size: root.nested ? 16px : 20px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    Rectangle {
+        y: parent.height - self.height;
+        width: parent.width;
+        height: 1px;
+        background: #bbbbbb;
+    }
+}
+
+component NavigationButton inherits Rectangle {
+    in property <string> label;
+
+    width: 180px;
+    height: 60px;
+    border-width: 2px;
+    border-color: #1e1e1e;
+    border-radius: 12px;
+    background: hit-area.has-hover ? #e8efff : transparent;
+
+    hit-area := TouchArea {
+        width: parent.width;
+        height: parent.height;
+        mouse-cursor: pointer;
+    }
+
+    Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.label;
+        color: #1e1e1e;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "Education Tester";
+    min-width: 660px;
+    min-height: 480px;
+    background: #ffffff;
+    default-font-size: 16px;
+
+    HorizontalLayout {
+        spacing: 0px;
+
+        VerticalLayout {
+            width: 193px;
+            spacing: 0px;
+
+            Rectangle {
+                height: 51px;
+                Rectangle {
+                    y: parent.height - self.height;
+                    width: parent.width;
+                    height: 1px;
+                    background: #bbbbbb;
+                }
+            }
+
+            for subject in ["Math", "Geometry", "Biology"]: SidebarRow {
+                label: subject;
+                height: 52px;
+            }
+
+            for entry in 3: SidebarRow {
+                label: "Inner Biology dropdown";
+                nested: true;
+                height: 50px;
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+            }
+        }
+
+        Rectangle {
+            width: 1px;
+            background: #bbbbbb;
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+
+            Text {
+                x: parent.width - self.width - 88px;
+                y: 18px;
+                text: "1/20";
+                color: #1e1e1e;
+            }
+
+            Text {
+                x: 68px;
+                y: 58px;
+                width: parent.width - self.x - 48px;
+                text: "1. Question: bla bla bla bla bla";
+                color: #1e1e1e;
+                wrap: word-wrap;
+            }
+
+            Text {
+                x: 63px;
+                y: 126px;
+                text: "a) bla\nb) ble\nc) blah\nd) bleh";
+                color: #1e1e1e;
+            }
+
+            HorizontalLayout {
+                x: 46px;
+                y: parent.height - self.height - 37px;
+                width: parent.width - self.x - 48px;
+                height: 60px;
+                spacing: 0px;
+
+                NavigationButton {
+                    label: "Back";
+                }
+
+                Rectangle {
+                    horizontal-stretch: 1;
+                }
+
+                NavigationButton {
+                    label: "Continue";
+                }
+            }
+        }
+    }
+}
