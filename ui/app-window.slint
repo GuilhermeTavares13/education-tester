@@ -2,6 +2,11 @@ component SidebarRow inherits Rectangle {
     in property <string> label;
     in property <bool> nested: false;
     in property <bool> expandable: false;
+    in property <bool> expanded: false;
+    in property <bool> clickable: false;
+
+    callback toggle-expanded();
+    callback activated();
 
     Text {
         width: parent.width;
@@ -13,13 +18,33 @@ component SidebarRow inherits Rectangle {
         vertical-alignment: center;
     }
 
-    if root.expandable : Image {
+    if root.clickable : TouchArea {
+        width: parent.width;
+        height: parent.height;
+        mouse-cursor: pointer;
+
+        clicked => {
+            root.activated();
+        }
+    }
+
+    if root.expandable : TouchArea {
         x: parent.width - self.width - 14px;
         y: (parent.height - self.height) / 2;
         width: 20px;
         height: 20px;
-        source: @image-url("../assets/icons/chevron-down.svg");
-        image-fit: contain;
+        mouse-cursor: pointer;
+
+        clicked => {
+            root.toggle-expanded();
+        }
+
+        Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.expanded ? @image-url("../assets/icons/chevron-up.svg") : @image-url("../assets/icons/chevron-down.svg");
+            image-fit: contain;
+        }
     }
 
     Rectangle {
@@ -63,6 +88,8 @@ export component AppWindow inherits Window {
     background: #ffffff;
     default-font-size: 16px;
 
+    in-out property <[bool]> expanded-subjects: [false, false, false];
+
     HorizontalLayout {
         spacing: 0px;
 
@@ -80,16 +107,39 @@ export component AppWindow inherits Window {
                 }
             }
 
-            for subject in ["Math", "Geometry", "Biology"]: SidebarRow {
-                label: subject;
-                expandable: true;
-                height: 52px;
-            }
+            for subject[index] in ["Math", "Geometry", "Biology"]: VerticalLayout {
+                spacing: 0px;
 
-            for entry in 3: SidebarRow {
-                label: "Inner Biology dropdown";
-                nested: true;
-                height: 50px;
+                SidebarRow {
+                    label: subject;
+                    expandable: true;
+                    expanded: root.expanded-subjects[index];
+                    toggle-expanded => {
+                        root.expanded-subjects[index] = !root.expanded-subjects[index];
+                    }
+                    height: 52px;
+                }
+
+                if root.expanded-subjects[index] && subject == "Biology" : VerticalLayout {
+                    spacing: 0px;
+
+                    for entry in 3: SidebarRow {
+                        label: "Inner Biology dropdown";
+                        nested: true;
+                        height: 50px;
+                    }
+                }
+
+                if root.expanded-subjects[index] : VerticalLayout {
+                    spacing: 0px;
+
+                    SidebarRow {
+                        label: "Tap to Add";
+                        nested: true;
+                        clickable: true;
+                        height: 50px;
+                    }
+                }
             }
 
             Rectangle {
