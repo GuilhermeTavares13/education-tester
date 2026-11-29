@@ -1,6 +1,7 @@
 component SidebarRow inherits Rectangle {
     in property <string> label;
     in property <bool> nested: false;
+    in property <bool> expandable: false;
 
     Text {
         width: parent.width;
@@ -10,6 +11,15 @@ component SidebarRow inherits Rectangle {
         font-size: root.nested ? 16px : 20px;
         horizontal-alignment: center;
         vertical-alignment: center;
+    }
+
+    if root.expandable : Image {
+        x: parent.width - self.width - 14px;
+        y: (parent.height - self.height) / 2;
+        width: 20px;
+        height: 20px;
+        source: @image-url("../assets/icons/chevron-down.svg");
+        image-fit: contain;
     }
 
     Rectangle {
@@ -72,6 +82,7 @@ export component AppWindow inherits Window {
 
             for subject in ["Math", "Geometry", "Biology"]: SidebarRow {
                 label: subject;
+                expandable: true;
                 height: 52px;
             }
 
