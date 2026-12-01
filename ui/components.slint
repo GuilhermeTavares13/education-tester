@@ -1,0 +1,56 @@
+export component SidebarApp inherits Rectangle {
+    width: 193px + divider.width;
+
+    HorizontalLayout {
+        spacing: 0px;
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 0px;
+
+            @children
+        }
+
+        divider := Rectangle {
+            width: 1px;
+            background: #bbbbbb;
+        }
+    }
+}
+
+export component OutlineButton inherits Rectangle {
+    in property <string> label;
+    in property <image> icon;
+
+    width: 180px;
+    height: 60px;
+    border-width: 2px;
+    border-color: #1e1e1e;
+    border-radius: 12px;
+    background: hit-area.has-hover ? #e8efff : transparent;
+
+    hit-area := TouchArea {
+        width: parent.width;
+        height: parent.height;
+        mouse-cursor: pointer;
+    }
+
+    if root.label != "" : Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.label;
+        color: #1e1e1e;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+
+    if root.label == "" : Image {
+        width: 24px;
+        height: 24px;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        source: root.icon;
+        image-fit: contain;
+        colorize: #1e1e1e;
+    }
+}

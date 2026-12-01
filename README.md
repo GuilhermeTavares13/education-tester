@@ -4,7 +4,7 @@ Education Tester is an early Windows desktop app for students to practice with q
 
 ## Current state
 
-The app opens a prototype quiz screen with a subject sidebar, a question counter, sample answer choices, and Back and Continue buttons. The screen uses placeholder content. Navigation, question bank imports, answer submission, and grading are still planned.
+The app opens a maximized profile selector with placeholder profiles. The quiz prototype has a subject sidebar, a question counter, sample answer choices, and Back and Continue buttons. Navigation, question bank imports, answer submission, and grading are still planned.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ Run this command from the repository root.
 cargo run
 ```
 
-Cargo builds the app and opens the prototype window. The first build downloads any missing dependencies. Use `cargo check` for a quick compilation check and `cargo fmt --check` to check Rust formatting.
+Cargo builds the app and opens the profile selector. Use `cargo run -- --quiz` to preview the quiz directly. The first build downloads any missing dependencies. Use `cargo check` for a quick compilation check and `cargo fmt --check` to check Rust formatting.
 
 ## Planned practice flow
 
@@ -28,6 +28,7 @@ The question bank format and grading rules are still open. AI feedback is a poss
 
 ## Where to start in the code
 
-- [`src/main.rs`](src/main.rs) creates and runs the app window.
+- [`src/main.rs`](src/main.rs) starts the selected window.
+- [`ui/profile-window.slint`](ui/profile-window.slint) defines the profile selector.
 - [`ui/app-window.slint`](ui/app-window.slint) defines the quiz layout and its visual components.
 - [`mockups/app.excalidraw`](mockups/app.excalidraw) contains the design mockup.

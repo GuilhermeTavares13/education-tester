@@ -1,3 +1,5 @@
+import { OutlineButton, SidebarApp } from "components.slint";
+
 component SidebarRow inherits Rectangle {
     in property <string> label;
     in property <bool> nested: false;
@@ -55,32 +57,6 @@ component SidebarRow inherits Rectangle {
     }
 }
 
-component NavigationButton inherits Rectangle {
-    in property <string> label;
-
-    width: 180px;
-    height: 60px;
-    border-width: 2px;
-    border-color: #1e1e1e;
-    border-radius: 12px;
-    background: hit-area.has-hover ? #e8efff : transparent;
-
-    hit-area := TouchArea {
-        width: parent.width;
-        height: parent.height;
-        mouse-cursor: pointer;
-    }
-
-    Text {
-        width: parent.width;
-        height: parent.height;
-        text: root.label;
-        color: #1e1e1e;
-        horizontal-alignment: center;
-        vertical-alignment: center;
-    }
-}
-
 export component AppWindow inherits Window {
     title: "Education Tester";
     min-width: 660px;
@@ -93,10 +69,7 @@ export component AppWindow inherits Window {
     HorizontalLayout {
         spacing: 0px;
 
-        VerticalLayout {
-            width: 193px;
-            spacing: 0px;
-
+        SidebarApp {
             Rectangle {
                 height: 51px;
                 Rectangle {
@@ -148,11 +121,6 @@ export component AppWindow inherits Window {
         }
 
         Rectangle {
-            width: 1px;
-            background: #bbbbbb;
-        }
-
-        Rectangle {
             horizontal-stretch: 1;
 
             Text {
@@ -185,7 +153,7 @@ export component AppWindow inherits Window {
                 height: 60px;
                 spacing: 0px;
 
-                NavigationButton {
+                OutlineButton {
                     label: "Back";
                 }
 
@@ -193,7 +161,7 @@ export component AppWindow inherits Window {
                     horizontal-stretch: 1;
                 }
 
-                NavigationButton {
+                OutlineButton {
                     label: "Continue";
                 }
             }

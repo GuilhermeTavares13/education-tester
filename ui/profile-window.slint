@@ -1,0 +1,40 @@
+import { OutlineButton, SidebarApp } from "components.slint";
+
+export component ProfileWindow inherits Window {
+    title: "Education Tester - Profiles";
+    min-width: 320px;
+    min-height: 190px;
+    background: #ffffff;
+    default-font-size: 16px;
+
+    HorizontalLayout {
+        spacing: 0px;
+
+        SidebarApp {
+            Rectangle {
+                VerticalLayout {
+                    x: (parent.width - self.width) / 2;
+                    y: 20px;
+                    width: 150px;
+                    spacing: 12px;
+
+                    OutlineButton {
+                        width: 150px;
+                        height: 43px;
+                        icon: @image-url("../assets/icons/add-outline.svg");
+                    }
+
+                    for profile in ["Profile 1", "Profile 2"]: OutlineButton {
+                        width: 150px;
+                        height: 43px;
+                        label: profile;
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+        }
+    }
+}
