@@ -6,7 +6,7 @@ use slint::{ComponentHandle, LogicalSize};
 slint::slint! {
     #[edition = "1.19"]
     export { AppWindow } from "../views/app-window.slint";
-    export { ProfileWindow } from "../views/profile-window.slint";
+    export { ProfileListItem, ProfileWindow } from "../views/profile-window.slint";
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

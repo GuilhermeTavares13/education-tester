@@ -21,6 +21,7 @@ export component SidebarApp inherits Rectangle {
 export component OutlineButton inherits Rectangle {
     in property <string> label;
     in property <image> icon;
+    in property <length> label-right-padding;
 
     callback clicked();
 
@@ -42,7 +43,8 @@ export component OutlineButton inherits Rectangle {
     }
 
     if root.label != "" : Text {
-        width: parent.width;
+        x: 0px;
+        width: parent.width - root.label-right-padding;
         height: parent.height;
         text: root.label;
         color: #1e1e1e;
