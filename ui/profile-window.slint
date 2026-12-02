@@ -1,4 +1,5 @@
 import { OutlineButton, SidebarApp } from "components.slint";
+import { ProfileNameDialog } from "profile-name-dialog.slint";
 
 export component ProfileWindow inherits Window {
     title: "Education Tester - Profiles";
@@ -6,6 +7,8 @@ export component ProfileWindow inherits Window {
     min-height: 190px;
     background: #ffffff;
     default-font-size: 16px;
+
+    property <bool> show-profile-dialog: false;
 
     HorizontalLayout {
         spacing: 0px;
@@ -22,6 +25,10 @@ export component ProfileWindow inherits Window {
                         width: 150px;
                         height: 43px;
                         icon: @image-url("../assets/icons/add-outline.svg");
+
+                        clicked => {
+                            root.show-profile-dialog = true;
+                        }
                     }
 
                     for profile in ["Profile 1", "Profile 2"]: OutlineButton {
@@ -35,6 +42,15 @@ export component ProfileWindow inherits Window {
 
         Rectangle {
             horizontal-stretch: 1;
+        }
+    }
+
+    if root.show-profile-dialog : ProfileNameDialog {
+        width: root.width;
+        height: root.height;
+
+        canceled => {
+            root.show-profile-dialog = false;
         }
     }
 }

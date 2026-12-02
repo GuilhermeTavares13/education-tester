@@ -1,0 +1,50 @@
+import { OutlineButton } from "components.slint";
+
+export component CancelConfirmDialog inherits Rectangle {
+    callback canceled();
+
+    background: #00000033;
+
+    TouchArea {
+        width: parent.width;
+        height: parent.height;
+    }
+
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: 288px;
+        height: content.preferred-height;
+        background: #ffffff;
+        border-width: 2px;
+        border-color: #1e1e1e;
+        border-radius: 12px;
+
+        content := VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+
+            @children
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                OutlineButton {
+                    width: (parent.width - parent.spacing) / 2;
+                    height: 40px;
+                    label: "Cancel";
+
+                    clicked => {
+                        root.canceled();
+                    }
+                }
+
+                OutlineButton {
+                    width: (parent.width - parent.spacing) / 2;
+                    height: 40px;
+                    label: "Confirm";
+                }
+            }
+        }
+    }
+}
