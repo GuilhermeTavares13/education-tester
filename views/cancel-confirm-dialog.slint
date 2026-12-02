@@ -2,6 +2,7 @@ import { OutlineButton } from "components.slint";
 
 export component CancelConfirmDialog inherits Rectangle {
     callback canceled();
+    callback confirmed();
 
     background: #00000033;
 
@@ -43,6 +44,10 @@ export component CancelConfirmDialog inherits Rectangle {
                     width: (parent.width - parent.spacing) / 2;
                     height: 40px;
                     label: "Confirm";
+
+                    clicked => {
+                        root.confirmed();
+                    }
                 }
             }
         }

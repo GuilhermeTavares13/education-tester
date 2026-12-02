@@ -1,0 +1,19 @@
+import { LineEdit } from "std-widgets.slint";
+import { CancelConfirmDialog } from "cancel-confirm-dialog.slint";
+
+export component ProfileNameDialog inherits CancelConfirmDialog {
+    out property <string> profile-name: name-input.text;
+    in property <string> error-message;
+
+    name-input := LineEdit {
+        height: 40px;
+        placeholder-text: "Profile name";
+    }
+
+    if root.error-message != "" : Text {
+        text: root.error-message;
+        color: #a11616;
+        font-size: 14px;
+        wrap: word-wrap;
+    }
+}

@@ -1,0 +1,82 @@
+import { ScrollView } from "std-widgets.slint";
+import { OutlineButton, SidebarApp } from "components.slint";
+import { ProfileNameDialog } from "profile-name-dialog.slint";
+
+export component ProfileWindow inherits Window {
+    title: "Education Tester - Profiles";
+    min-width: 320px;
+    min-height: 190px;
+    background: #ffffff;
+    default-font-size: 16px;
+
+    in property <[string]> profile-names;
+    callback save-profile(string) -> string;
+
+    property <bool> show-profile-dialog: false;
+    property <string> profile-save-error;
+
+    HorizontalLayout {
+        spacing: 0px;
+
+        SidebarApp {
+            Rectangle {
+                add-button := OutlineButton {
+                    x: (parent.width - self.width) / 2;
+                    y: 20px;
+                    width: 150px;
+                    height: 43px;
+                    icon: @image-url("../assets/icons/add-outline.svg");
+
+                    clicked => {
+                        root.profile-save-error = "";
+                        root.show-profile-dialog = true;
+                    }
+                }
+
+                profile-scroll := ScrollView {
+                    y: add-button.y + add-button.height + 12px;
+                    width: parent.width;
+                    height: parent.height - self.y;
+                    horizontal-scrollbar-policy: always-off;
+                    content-width: self.visible-width;
+                    content-height: profile-list.preferred-height;
+
+                    profile-list := VerticalLayout {
+                        x: (profile-scroll.visible-width - self.width) / 2;
+                        width: add-button.width;
+                        height: self.preferred-height;
+                        padding-bottom: 20px;
+                        spacing: 12px;
+
+                        for name in root.profile-names: OutlineButton {
+                            width: add-button.width;
+                            height: 43px;
+                            label: name;
+                        }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+        }
+    }
+
+    if root.show-profile-dialog : ProfileNameDialog {
+        width: root.width;
+        height: root.height;
+        error-message: root.profile-save-error;
+
+        canceled => {
+            root.show-profile-dialog = false;
+        }
+
+        confirmed => {
+            root.profile-save-error = root.save-profile(self.profile-name);
+            if root.profile-save-error == "" {
+                root.show-profile-dialog = false;
+            }
+        }
+    }
+}
