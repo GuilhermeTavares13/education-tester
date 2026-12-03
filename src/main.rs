@@ -3,7 +3,7 @@ mod database;
 #[cfg(test)]
 mod tests;
 
-use slint::{ComponentHandle, LogicalSize};
+use slint::{ComponentHandle, LogicalSize, Window};
 
 slint::slint! {
     #[edition = "1.19"]
@@ -12,28 +12,25 @@ slint::slint! {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let quiz = AppWindow::new()?;
+    set_maximized(quiz.window(), LogicalSize::new(742.0, 528.0));
+
     if std::env::args_os()
         .nth(1)
         .is_some_and(|arg| arg == "--quiz")
     {
-        run_maximized(AppWindow::new()?, LogicalSize::new(742.0, 528.0))?;
+        quiz.run()?;
     } else {
-        let profiles = controllers::profile::create_profile_selector()?;
-        run_maximized(profiles, LogicalSize::new(626.0, 494.0))?;
+        let profiles = controllers::profile::create_profile_selector(quiz)?;
+        set_maximized(profiles.window(), LogicalSize::new(626.0, 494.0));
+        profiles.run()?;
     }
 
     Ok(())
 }
 
-fn run_maximized(
-    component: impl ComponentHandle,
-    restore_size: LogicalSize,
-) -> Result<(), slint::PlatformError> {
-    let window = component.window();
-
+fn set_maximized(window: &Window, restore_size: LogicalSize) {
     // Set the restore size explicitly so startup sizing does not undo maximization.
     window.set_size(restore_size);
     window.set_maximized(true);
-
-    component.run()
 }

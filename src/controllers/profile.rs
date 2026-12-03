@@ -1,11 +1,24 @@
-use crate::{ProfileListItem, ProfileWindow, database};
+use crate::{AppWindow, ProfileListItem, ProfileWindow, database};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel, Weak};
 
-pub(crate) fn create_profile_selector() -> Result<ProfileWindow, Box<dyn std::error::Error>> {
+pub(crate) fn create_profile_selector(
+    quiz: AppWindow,
+) -> Result<ProfileWindow, Box<dyn std::error::Error>> {
     let library_path = database::LIBRARY_PATH;
     let rows = database::load_profiles(library_path)?;
     let profiles = ProfileWindow::new()?;
     profiles.set_profiles(profile_list_model(rows));
+
+    let weak_profiles = profiles.as_weak();
+    profiles.on_profile_selected(move || {
+        let Some(profiles) = weak_profiles.upgrade() else {
+            return;
+        };
+
+        if let Err(error) = quiz.show().and_then(|()| profiles.hide()) {
+            eprintln!("Could not switch to the quiz window: {error}");
+        }
+    });
 
     let weak_profiles = profiles.as_weak();
     profiles.on_save_profile(move |name| {

@@ -16,6 +16,7 @@ export component ProfileWindow inherits Window {
     default-font-size: 16px;
 
     in property <[ProfileListItem]> profiles;
+    callback profile-selected();
     callback save-profile(string) -> string;
     callback delete-profile(string) -> string;
 
@@ -66,6 +67,10 @@ export component ProfileWindow inherits Window {
                                 height: parent.height;
                                 label: profile.name;
                                 label-right-padding: 40px;
+
+                                clicked => {
+                                    root.profile-selected();
+                                }
                             }
 
                             delete-button := TouchArea {
