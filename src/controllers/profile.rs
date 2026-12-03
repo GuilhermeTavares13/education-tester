@@ -2,7 +2,8 @@ use crate::{ProfileListItem, ProfileWindow, database};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel, Weak};
 
 pub(crate) fn create_profile_selector() -> Result<ProfileWindow, Box<dyn std::error::Error>> {
-    let rows = database::load_profiles()?;
+    let library_path = database::LIBRARY_PATH;
+    let rows = database::load_profiles(library_path)?;
     let profiles = ProfileWindow::new()?;
     profiles.set_profiles(profile_list_model(rows));
 
@@ -13,7 +14,11 @@ pub(crate) fn create_profile_selector() -> Result<ProfileWindow, Box<dyn std::er
             return "Enter a profile name.".into();
         }
 
-        refresh_profiles(&weak_profiles, database::save_profile(name), "save")
+        refresh_profiles(
+            &weak_profiles,
+            database::save_profile(library_path, name),
+            "save",
+        )
     });
 
     let weak_profiles = profiles.as_weak();
@@ -22,7 +27,11 @@ pub(crate) fn create_profile_selector() -> Result<ProfileWindow, Box<dyn std::er
             return "Could not identify the profile.".into();
         };
 
-        refresh_profiles(&weak_profiles, database::delete_profile(id), "delete")
+        refresh_profiles(
+            &weak_profiles,
+            database::delete_profile(library_path, id),
+            "delete",
+        )
     });
 
     Ok(profiles)

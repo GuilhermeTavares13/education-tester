@@ -1,5 +1,7 @@
 mod controllers;
 mod database;
+#[cfg(test)]
+mod tests;
 
 use slint::{ComponentHandle, LogicalSize};
 
