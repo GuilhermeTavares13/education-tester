@@ -1,6 +1,6 @@
 import { ScrollView } from "std-widgets.slint";
-import { CancelConfirmDialog } from "cancel-confirm-dialog.slint";
 import { OutlineButton, SidebarApp } from "components.slint";
+import { DeleteConfirmation } from "delete-confirmation.slint";
 import { ProfileNameDialog } from "profile-name-dialog.slint";
 
 export struct ProfileListItem {
@@ -121,23 +121,10 @@ export component ProfileWindow inherits Window {
         }
     }
 
-    if root.profile-to-delete != "" : CancelConfirmDialog {
+    if root.profile-to-delete != "" : DeleteConfirmation {
         width: root.width;
         height: root.height;
-
-        Text {
-            text: "Do you want to delete this profile?";
-            color: #1e1e1e;
-            horizontal-alignment: center;
-            wrap: word-wrap;
-        }
-
-        if root.profile-delete-error != "" : Text {
-            text: root.profile-delete-error;
-            color: #a11616;
-            font-size: 14px;
-            wrap: word-wrap;
-        }
+        error-message: root.profile-delete-error;
 
         canceled => {
             root.profile-to-delete = "";

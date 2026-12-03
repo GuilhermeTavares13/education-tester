@@ -1,0 +1,19 @@
+import { CancelConfirmDialog } from "cancel-confirm-dialog.slint";
+
+export component DeleteConfirmation inherits CancelConfirmDialog {
+    in property <string> error-message;
+
+    Text {
+        text: "Do you want delete?";
+        color: #1e1e1e;
+        horizontal-alignment: left;
+        wrap: word-wrap;
+    }
+
+    if root.error-message != "" : Text {
+        text: root.error-message;
+        color: #a11616;
+        font-size: 14px;
+        wrap: word-wrap;
+    }
+}
