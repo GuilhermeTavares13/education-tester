@@ -16,7 +16,7 @@ Run this command from the repository root.
 cargo run
 ```
 
-Cargo builds the app and opens the profile selector. Use `cargo run -- --quiz` to preview the quiz directly. The first build downloads any missing dependencies. Use `cargo check` for a quick compilation check and `cargo fmt --check` to check Rust formatting.
+Cargo builds the app and opens the profile selector.  The first build downloads any missing dependencies. Use `cargo check` for a quick compilation check and `cargo fmt --check` to check Rust formatting.
 
 ## Planned practice flow
 

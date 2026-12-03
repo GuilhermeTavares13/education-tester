@@ -14,17 +14,10 @@ slint::slint! {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let quiz = AppWindow::new()?;
     set_maximized(quiz.window(), LogicalSize::new(742.0, 528.0));
-
-    if std::env::args_os()
-        .nth(1)
-        .is_some_and(|arg| arg == "--quiz")
-    {
-        quiz.run()?;
-    } else {
-        let profiles = controllers::profile::create_profile_selector(quiz)?;
-        set_maximized(profiles.window(), LogicalSize::new(626.0, 494.0));
-        profiles.run()?;
-    }
+  
+    let profiles = controllers::profile::create_profile_selector(quiz)?;
+    set_maximized(profiles.window(), LogicalSize::new(626.0, 494.0));
+    profiles.run()?;
 
     Ok(())
 }
